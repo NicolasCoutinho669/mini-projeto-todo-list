@@ -32,6 +32,9 @@ tarefas = []
 # =====================================================================
 
 def adicionar_tarefa(titulo, prioridade="media"):
+    tarefa = {'titulo' : titulo, 'concluida' : False, 'prioridade' : prioridade}
+    tarefas.append(tarefa)
+    print(f"Tarefa {titulo} adicionada")
     """
     Cria uma nova tarefa e adiciona à lista `tarefas`.
 
@@ -43,14 +46,22 @@ def adicionar_tarefa(titulo, prioridade="media"):
     Depois de adicionar, exiba uma mensagem confirmando que a tarefa
     foi criada (pode usar print).
     """
-    # TODO (Aula 1): crie o dicionário da tarefa
-    # TODO (Aula 1): adicione o dicionário à lista `tarefas`
-    # TODO (Aula 1): exiba uma mensagem de confirmação
+
     # TODO (Aula 3): depois de implementar salvar_tarefas(), chame-a aqui
     pass
 
 
 def listar_tarefas():
+    if len(tarefas) == 0:
+        print("Não há tarefas adicionadas")
+        return 
+    else:
+        for index, itens in enumerate(tarefas, start=1):
+            if itens['concluida'] == True:
+                status = "[X]"
+            else:
+                status = "[ ]"
+            print(f"{index}. {status} {itens['titulo']} (prioridade:{itens['prioridades']})")
     """
     Exibe todas as tarefas cadastradas na lista `tarefas`.
 
@@ -75,6 +86,15 @@ def listar_tarefas():
 # =====================================================================
 
 def concluir_tarefa(indice):
+    if indice < 1 or indice>len(tarefas):
+            print("Número de tarefas inválido.")
+            return
+    else:    
+        for index, itens in enumerate(tarefas, start=1):
+            if indice == index:
+                itens['concluida'] = True
+                print(f"Tarefa {index} concluida.")
+
     """
     Marca como concluída a tarefa na posição `indice` (começando em 1).
 
@@ -96,6 +116,14 @@ def concluir_tarefa(indice):
 
 
 def remover_tarefa(indice):
+    if indice < 1 or indice>len(tarefas):
+        print("Número de tarefa inválido.")
+        return
+    else:
+        for index, itens in enumerate(tarefas, start=1):
+            if indice == index:
+                tarefas.pop(index-1)
+                print(f"Tarefa {index} apagada.")
     """
     Remove da lista a tarefa na posição `indice` (começando em 1).
 
@@ -194,6 +222,10 @@ def listar_pendentes():
 # =====================================================================
 
 def exibir_menu():
+    print("=== GERENCIADOR DE TAREFAS ===")
+    print("1. Adicionar tarefa")
+    print("2. Listar tarefas")
+    
     """
     Exibe as opções do menu principal no terminal.
 
@@ -209,9 +241,7 @@ def exibir_menu():
     Na Aula 1 vocês só vão ter as opções 1, 2 e Sair. Vão completando
     as outras opções nas aulas seguintes.
     """
-    print("=== GERENCIADOR DE TAREFAS ===")
-    print("1. Adicionar tarefa")
-    print("2. Listar tarefas")
+    
     # TODO (Aula 1): adicione a opção "Sair" (vai virar a opção 7 ao final)
     # TODO (Aula 2): adicione as opções 3 (Concluir), 4 (Remover), 5 (Editar)
     # TODO (Aula 3): adicione a opção 6 (Listar pendentes) e renumere "Sair" para 7
@@ -244,14 +274,26 @@ def main():
 
     while True:
         exibir_menu()
-        opcao = input("Escolha uma opcao: ")
+        opcao = int(input("Escolha uma opcao: "))
 
         if opcao == "1":
             titulo = input("Titulo da tarefa: ")
             adicionar_tarefa(titulo)
-
         elif opcao == "2":
             listar_tarefas()
+        elif opcao == 3:
+            concluir_tarefa()
+        elif opcao == 4:
+            remover_tarefa()
+        elif opcao == 5:
+            editar_tarefa()
+        elif opcao == 6:
+            listar_pendentes()
+        elif opcao == 7:
+            print("Ok, obrigado por usar o gerenciador de tarefas.")
+            break
+        else:
+            print("Opcao invalida, tente novamente.\n")
 
         # TODO (Aula 1): implemente a opção de Sair (com break)
         # TODO (Aula 2): implemente as opções de concluir, remover e editar
@@ -259,8 +301,7 @@ def main():
         # TODO (Aula 3): implemente a opção de listar pendentes e
         #                renumere a opção de sair
 
-        else:
-            print("Opcao invalida, tente novamente.\n")
+            
 
 
 if __name__ == "__main__":
